@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.streamlit/
+data/raw/*.xlsx
+data/raw/*.zip
+data/processed/*.parquet
+data/outputs/*.csv
+database/*.db
+visuals/*.png
+visuals/*.html
+notebooks/.ipynb_checkpoints/
+

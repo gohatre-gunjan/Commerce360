@@ -1,0 +1,7 @@
+CREATE TABLE dim_customer (customer_key BIGSERIAL PRIMARY KEY, customer_id VARCHAR(32) UNIQUE NOT NULL, first_purchase TIMESTAMP NOT NULL, last_purchase TIMESTAMP NOT NULL, home_country VARCHAR(100));
+CREATE TABLE dim_product (product_key BIGSERIAL PRIMARY KEY, stock_code VARCHAR(32) UNIQUE NOT NULL, description TEXT);
+CREATE TABLE dim_date (date_key INTEGER PRIMARY KEY, full_date DATE UNIQUE NOT NULL, year SMALLINT, quarter SMALLINT, month SMALLINT, month_name CHAR(3), week SMALLINT, day_of_week VARCHAR(9));
+CREATE TABLE dim_geography (geography_key BIGSERIAL PRIMARY KEY, country VARCHAR(100) UNIQUE NOT NULL);
+CREATE TABLE fact_sales (transaction_id BIGINT PRIMARY KEY, invoice_id VARCHAR(32) NOT NULL, customer_key BIGINT NOT NULL REFERENCES dim_customer, product_key BIGINT NOT NULL REFERENCES dim_product, date_key INTEGER NOT NULL REFERENCES dim_date, geography_key BIGINT NOT NULL REFERENCES dim_geography, invoice_date TIMESTAMP NOT NULL, quantity INTEGER NOT NULL CHECK(quantity>0), unit_price NUMERIC(14,4) NOT NULL CHECK(unit_price>0), gross_revenue NUMERIC(18,4) NOT NULL);
+CREATE INDEX ix_fact_sales_date ON fact_sales(date_key); CREATE INDEX ix_fact_sales_customer ON fact_sales(customer_key); CREATE INDEX ix_fact_sales_product ON fact_sales(product_key); CREATE INDEX ix_fact_sales_geography ON fact_sales(geography_key); CREATE INDEX ix_fact_sales_invoice ON fact_sales(invoice_id);
+

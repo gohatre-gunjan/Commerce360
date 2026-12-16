@@ -1,0 +1,18 @@
+{
+  "starting_rows": 1067371,
+  "retained_rows": 779425,
+  "removed_rows": 287946,
+  "exclusion_counts": {
+    "retained": 779425,
+    "missing_customer": 228488,
+    "exact_duplicate": 34335,
+    "cancellation_or_return": 25123
+  },
+  "customers": 5878,
+  "orders": 36969,
+  "products": 4631,
+  "revenue": 17374804.268,
+  "date_min": "2009-12-01 07:45:00",
+  "date_max": "2011-12-09 12:50:00",
+  "note": "Positive fulfilled sales with known customers; cancellations/returns remain quantified in the audit, not silently discarded."
+}
