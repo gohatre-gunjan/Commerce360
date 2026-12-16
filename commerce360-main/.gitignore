@@ -5,7 +5,6 @@ __pycache__/
 .streamlit/
 data/raw/*.xlsx
 data/raw/*.zip
-data/processed/*.parquet
 data/outputs/*.csv
 database/*.db
 visuals/*.png
